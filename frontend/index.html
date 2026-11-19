@@ -8,7 +8,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
-        /* Reset i estils base */
         * {
             margin: 0;
             padding: 0;
@@ -33,7 +32,6 @@
             color: inherit;
         }
 
-        /* Paleta Daurada i Vidre Esmicolat */
         .gold-accent {
             color: #d4af37;
         }
@@ -73,7 +71,6 @@
             box-shadow: 0 12px 30px rgba(212, 175, 55, 0.3);
         }
 
-        /* Navegació Superior */
         nav {
             position: fixed;
             top: 0;
@@ -123,7 +120,6 @@
             font-size: 12px;
         }
 
-        /* Secció Hero i Animació amb Scroll CSS Pur */
         @keyframes heroDissolve {
             from {
                 opacity: 1;
@@ -209,7 +205,6 @@
             60% { transform: translate(-50%, -5px); }
         }
 
-        /* Contenidors i Seccions */
         .section {
             padding: 120px 24px;
             max-width: 1150px;
@@ -250,7 +245,6 @@
             font-weight: 300;
         }
 
-        /* Graella Qui Som */
         .grid-2 {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -330,7 +324,6 @@
             gap: 12px;
         }
 
-        /* Graella 3 Columnes */
         .grid-3 {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -394,7 +387,7 @@
 
         .form-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 20px;
             margin-bottom: 20px;
         }
@@ -416,8 +409,10 @@
         }
 
         .form-control {
+            display: block;
             width: 100%;
-            background: rgba(255, 255, 255, 0.05);
+            min-height: 46px;
+            background-color: #121214;
             border: 1px solid rgba(212, 175, 55, 0.25);
             border-radius: 12px;
             padding: 12px 16px;
@@ -432,19 +427,17 @@
             border-color: #d4af37;
         }
 
-        select.form-control {
-            background-color: #121214;
-        }
-
-        /* Estil per al selector de data fosc i icona daurada */
         input[type="date"].form-control {
+            display: block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
             color-scheme: dark;
             background-color: #121214;
         }
 
         input[type="date"].form-control::-webkit-calendar-picker-indicator {
             cursor: pointer;
-            filter: sepia(100%) saturate(300%) brightness(90%) hue-rotate(5deg);
+            filter: invert(77%) sepia(47%) saturate(606%) hue-rotate(359deg) brightness(95%) contrast(91%);
         }
 
         .date-warning {
@@ -452,6 +445,17 @@
             font-size: 12px;
             color: #f87171;
             margin-top: 6px;
+        }
+
+        .resum-reserva {
+            display: none;
+            margin-top: 20px;
+            padding: 16px;
+            border-radius: 12px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            color: #f5f5f7;
+            font-size: 13px;
         }
 
         .submit-btn {
@@ -462,7 +466,6 @@
             margin-top: 8px;
         }
 
-        /* Peu de pàgina */
         footer {
             padding: 48px 24px;
             border-top: 1px solid rgba(212, 175, 55, 0.2);
@@ -478,12 +481,14 @@
             .form-box {
                 padding: 28px 20px;
             }
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 <body>
 
-    <!-- BARRA DE NAVEGACIÓ -->
     <nav class="apple-glass">
         <div class="nav-container">
             <div class="brand">
@@ -501,7 +506,6 @@
         </div>
     </nav>
 
-    <!-- SECCIÓ HERO -->
     <section id="inici" class="hero">
         <div class="hero-content">
             <span class="badge gold-accent">ReservaFàcil Web App</span>
@@ -516,13 +520,12 @@
                 <a href="#qui-som" class="apple-glass apple-glass-hover btn-large">Conèixer el Centre</a>
             </div>
         </div>
-        
+
         <div class="scroll-indicator gold-accent">
             <i class="fa-solid fa-chevron-down"></i>
         </div>
     </section>
 
-    <!-- SECCIÓ QUI SOM -->
     <section id="qui-som" class="section">
         <div class="grid-2">
             <div class="about-text">
@@ -557,7 +560,6 @@
         </div>
     </section>
 
-    <!-- SECCIÓ COM FUNCIONEM -->
     <section id="com-funcionem" class="section section-dark">
         <div class="section-inner">
             <div class="section-header">
@@ -586,7 +588,6 @@
         </div>
     </section>
 
-    <!-- SECCIÓ FORMULARI DE RESERVES -->
     <section id="reserves" class="section">
         <div class="apple-glass form-box">
             <div class="form-header">
@@ -595,45 +596,43 @@
                 <p>Dilluns a Divendres • 16:00 a 21:00 (Franges d'1 hora)</p>
             </div>
 
-            <form action="#reserves">
+            <form id="form-reserva">
                 <div class="form-grid">
                     <div class="form-group">
-                        <label>Nom i Cognoms</label>
-                        <input type="text" required class="form-control" placeholder="Laura Martí">
+                        <label for="nom-client">Nom i Cognoms</label>
+                        <input type="text" id="nom-client" name="nom" required class="form-control" placeholder="Laura Martí">
                     </div>
                     <div class="form-group">
-                        <label>Correu Electrònic</label>
-                        <input type="email" required class="form-control" placeholder="laura@exemple.com">
+                        <label for="email-client">Correu Electrònic</label>
+                        <input type="email" id="email-client" name="email" required class="form-control" placeholder="laura@exemple.com">
                     </div>
                 </div>
 
-                <!-- INSTAL·LACIÓ ESPORTIVA -->
                 <div class="form-group">
-                    <label>Instal·lació Esportiva</label>
-                    <select class="form-control">
-                        <option>Pista de Futbol</option>
-                        <option>Pista de Tennis</option>
-                        <option>Taula de Ping-pong</option>
-                        <option>Pista de Bàdminton</option>
-                        <option>Pista de Bàsquet</option>
+                    <label for="pista-reserva">Instal·lació Esportiva</label>
+                    <select id="pista-reserva" name="pista" class="form-control">
+                        <option value="Pista de Futbol">Pista de Futbol</option>
+                        <option value="Pista de Tennis">Pista de Tennis</option>
+                        <option value="Taula de Ping-pong">Taula de Ping-pong</option>
+                        <option value="Pista de Bàdminton">Pista de Bàdminton</option>
+                        <option value="Pista de Bàsquet">Pista de Bàsquet</option>
                     </select>
                 </div>
 
-                <!-- DIA I FRANJA HORÀRIA -->
                 <div class="form-grid">
                     <div class="form-group">
                         <label for="dia-reserva">Dia de la Reserva</label>
-                        <input type="date" id="dia-reserva" name="dia-reserva" required class="form-control">
+                        <input type="date" id="dia-reserva" name="dia" required class="form-control">
                         <span id="avis-cap-setmana" class="date-warning">El centre només obre de dilluns a divendres.</span>
                     </div>
                     <div class="form-group">
-                        <label>Franja Horària</label>
-                        <select class="form-control">
-                            <option>16:00 - 17:00</option>
-                            <option>17:00 - 18:00</option>
-                            <option>18:00 - 19:00</option>
-                            <option>19:00 - 20:00</option>
-                            <option>20:00 - 21:00</option>
+                        <label for="franja-reserva">Franja Horària</label>
+                        <select id="franja-reserva" name="franja" class="form-control">
+                            <option value="16:00 - 17:00">16:00 - 17:00</option>
+                            <option value="17:00 - 18:00">17:00 - 18:00</option>
+                            <option value="18:00 - 19:00">18:00 - 19:00</option>
+                            <option value="19:00 - 20:00">19:00 - 20:00</option>
+                            <option value="20:00 - 21:00">20:00 - 21:00</option>
                         </select>
                     </div>
                 </div>
@@ -641,25 +640,29 @@
                 <button type="submit" class="gold-btn submit-btn">
                     Confirmar Reserva Segura
                 </button>
+
+                <div id="resum-reserva" class="resum-reserva"></div>
             </form>
         </div>
     </section>
 
-    <!-- PEU DE PÀGINA -->
     <footer>
         <p>&copy; 2026 Espai Esportiu Activa & ReservaFàcil. Tots els drets reservats.</p>
     </footer>
 
     <script>
-        // Configura la data mínima a avui i evita seleccionar dissabte o diumenge
         const inputDia = document.getElementById('dia-reserva');
         const avisCapSetmana = document.getElementById('avis-cap-setmana');
+        const formReserva = document.getElementById('form-reserva');
+        const resumReserva = document.getElementById('resum-reserva');
+
         const avui = new Date().toISOString().split('T')[0];
-        inputDia.setAttribute('min', avui);
+        inputDia.min = avui;
 
         inputDia.addEventListener('change', function () {
+            if (!this.value) return;
             const dataSeleccionada = new Date(this.value + 'T00:00:00');
-            const diaSetmana = dataSeleccionada.getDay(); // 0 = Diumenge, 6 = Dissabte
+            const diaSetmana = dataSeleccionada.getDay();
 
             if (diaSetmana === 0 || diaSetmana === 6) {
                 avisCapSetmana.style.display = 'block';
@@ -667,6 +670,22 @@
             } else {
                 avisCapSetmana.style.display = 'none';
             }
+        });
+
+        formReserva.addEventListener('submit', function (e) {
+            e.preventDefault();
+            if (!inputDia.value) {
+                avisCapSetmana.style.display = 'block';
+                return;
+            }
+
+            const nom = document.getElementById('nom-client').value;
+            const pista = document.getElementById('pista-reserva').value;
+            const franja = document.getElementById('franja-reserva').value;
+            const [any, mes, dia] = inputDia.value.split('-');
+
+            resumReserva.style.display = 'block';
+            resumReserva.innerHTML = `<strong class="gold-accent">Sol·licitud registrada:</strong> ${nom} ha triat <strong>${pista}</strong> per al <strong>${dia}/${mes}/${any}</strong> (${franja}).`;
         });
     </script>
 
