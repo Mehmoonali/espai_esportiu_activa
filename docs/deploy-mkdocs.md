@@ -9,6 +9,7 @@ Cada vegada que fem un canvi al repositori i el pugem a GitHub, aquest fitxer ex
 ### CAPTURA DE DEPLOY.YML
 
 ![Deploy](img/%Deploy.png)
+<img src="img/Deploy.png" alt="Hola" width=960 height="">
 
 ---
 
