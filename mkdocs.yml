@@ -13,3 +13,5 @@ theme:
 plugins:
 
   - search
+
+use_directory_urls: false
